@@ -16,6 +16,12 @@ const userSchema = new mongoose.Schema(
     // assignment but can still log in and work existing leads.
     isAvailable: { type: Boolean, default: true },
 
+    // Company-wide visibility override (e.g. the company "head"): when true, this
+    // user sees ALL leads and ALL projects regardless of role/assignments — but
+    // gains no admin powers. Admin-set only. Takes effect on next login (it's
+    // carried in the JWT).
+    viewAllLeads: { type: Boolean, default: false },
+
     // FCM device tokens for mobile push notifications (one per installed device).
     // Registered by the app on login; invalid tokens are pruned on send.
     deviceTokens: { type: [String], default: [] },

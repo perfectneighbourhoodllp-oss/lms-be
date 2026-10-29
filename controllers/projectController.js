@@ -24,8 +24,9 @@ exports.getProjects = async (req, res, next) => {
     // needs that project to appear so its name shows in the lead drawer, the
     // project filter, and the Projects page (otherwise the lead reads as
     // "No project" to them). Admins see all.
+    // viewAllLeads (the "head") sees every project, like an admin.
     const filter = {};
-    if (req.user?.role === 'manager') {
+    if (req.user?.role === 'manager' && !req.user?.viewAllLeads) {
       filter.$or = [
         { assignedManagers: req.user.id },
         { assignedAgents: req.user.id },

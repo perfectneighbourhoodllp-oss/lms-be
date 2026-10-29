@@ -10,7 +10,7 @@ const { getManagedProjectIds } = require('../utils/managerScope');
 exports.getUsers = async (req, res, next) => {
   try {
     const users = await User.find()
-      .select('name email role phone isActive isAvailable createdAt reportsTo')
+      .select('name email role phone isActive isAvailable viewAllLeads createdAt reportsTo')
       .populate('reportsTo', 'name')
       .sort({ role: 1, name: 1 })
       .lean();
@@ -154,7 +154,7 @@ exports.createUser = async (req, res, next) => {
 /** PUT /api/users/:id — admin updates name, phone, role, isActive, isAvailable */
 exports.updateUser = async (req, res, next) => {
   try {
-    const { name, phone, role, isActive, isAvailable, reportsTo } = req.body;
+    const { name, phone, role, isActive, isAvailable, reportsTo, viewAllLeads } = req.body;
 
     // Cannot pause an admin (preserves at least one active admin for fallback ops)
     if (isAvailable === false) {
@@ -191,6 +191,8 @@ exports.updateUser = async (req, res, next) => {
     // Admin path — full update including role + reportsTo (manager assignment)
     const adminSet = { name, phone, role, isActive, isAvailable };
     if (reportsTo !== undefined) adminSet.reportsTo = reportsTo || null;
+    // Company-wide visibility override — admin only (this is the admin path).
+    if (typeof viewAllLeads === 'boolean') adminSet.viewAllLeads = viewAllLeads;
     const user = await User.findByIdAndUpdate(
       req.params.id,
       { $set: adminSet },

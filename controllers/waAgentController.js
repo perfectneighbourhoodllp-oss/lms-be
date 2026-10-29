@@ -597,6 +597,7 @@ exports.takeOver = async (req, res, next) => {
 // Scope the inbox by role: sales → own leads, manager → their team/projects,
 // admin → everything. Mirrors how the Leads page scopes.
 async function inboxScope(user) {
+  if (user.viewAllLeads) return {}; // "head" — full visibility
   if (user.role === 'admin') return {};
   if (user.role === 'sales') return { assignedTo: user.id };
   const { getManagerLeadFilter } = require('../utils/managerScope');

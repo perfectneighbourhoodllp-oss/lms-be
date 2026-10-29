@@ -29,6 +29,8 @@ const { QUALIFICATION_EVENTS } = require('../utils/sendCapiEvent');
  * Async because manager scoping requires DB lookups for projects + team.
  */
 const buildRoleFilter = async (user) => {
+  // Company-wide visibility override (the "head") — sees every lead.
+  if (user.viewAllLeads) return {};
   if (user.role === 'sales') return { assignedTo: user.id };
   if (user.role === 'admin') return {};
   // Manager: project-scope OR team-scope (union).
