@@ -59,6 +59,7 @@ app.use('/api/leads', require('./routes/leads'));
 app.use('/api/users', require('./routes/users'));
 app.use('/api/projects', require('./routes/projects'));
 app.use('/api/webhook', require('./routes/webhook'));
+app.use('/api/intake', require('./routes/intake'));
 app.use('/api/meta', require('./routes/meta'));
 app.use('/api/capi', require('./routes/capi'));
 app.use('/api/whatsapp', require('./routes/whatsapp'));
